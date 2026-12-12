@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple student record manager to search, filter, sort and analyze student marks.">
+  <title>Student Record Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Student Record Manager home">
+        <span class="brand-mark">SR</span>
+        <span>student<span class="brand-light">records</span></span>
+      </a>
+      <span class="top-tag">LF 2026 · WEB DEV 3</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="live-dot"></span> STUDENT MANAGEMENT DASHBOARD</div>
+        <h1>Every record.<br><span>One clear view.</span></h1>
+        <p>Search, organize and understand student performance with a few simple controls.</p>
+      </section>
+
+      <section class="stats-grid" aria-label="Student statistics">
+        <article class="stat-card">
+          <div class="stat-label">TOTAL STUDENTS <span class="stat-icon">▤</span></div>
+          <div class="stat-value" id="totalStudents">0</div>
+          <div class="stat-note">Matching current view</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-label">AVERAGE MARKS <span class="stat-icon">∿</span></div>
+          <div class="stat-value" id="averageMarks">0<span class="stat-unit">%</span></div>
+          <div class="stat-note">Across visible records</div>
+        </article>
+        <article class="stat-card topper-card">
+          <div class="stat-label">TOPPER <span class="stat-icon">✦</span></div>
+          <div class="stat-value topper-name" id="topperName">—</div>
+          <div class="stat-note" id="topperMarks">Highest marks in current view</div>
+        </article>
+      </section>
+
+      <section class="records-panel">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">RECORD DIRECTORY</div>
+            <h2>Student records <span class="record-count" id="recordCount">0 records</span></h2>
+          </div>
+          <button class="reset-btn" id="resetBtn" type="button">↺ <span>Reset filters</span></button>
+        </div>
+
+        <div class="controls">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Search by student name..." autocomplete="off">
+          </label>
+          <label class="select-wrap">
+            <span class="sr-only">Filter by course</span>
+            <select id="courseFilter">
+              <option value="all">All courses</option>
+            </select>
+          </label>
+          <label class="select-wrap">
+            <span class="sr-only">Sort records</span>
+            <select id="sortSelect">
+              <option value="name-asc">Name: A to Z</option>
+              <option value="name-desc">Name: Z to A</option>
+              <option value="marks-desc">Marks: High to low</option>
+              <option value="marks-asc">Marks: Low to high</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="marks-filter">
+          <div class="marks-filter-label"><span>MARKS RANGE</span><span id="marksRangeText">0% – 100%</span></div>
+          <div class="range-inputs">
+            <label>Min <input id="minMarks" type="number" min="0" max="100" value="0"></label>
+            <span class="range-dash">—</span>
+            <label>Max <input id="maxMarks" type="number" min="0" max="100" value="100"></label>
+            <button id="applyMarksBtn" type="button" class="apply-btn">Apply</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>STUDENT</th><th>μID</th><th>COURSE</th><th>MARKS</th><th>PERFORMANCE</th></tr>
+            </thead>
+            <tbody id="studentTableBody"></tbody>
+          </table>
+          <div id="emptyState" class="empty-state" hidden>
+            <div class="empty-icon">⌕</div>
+            <h3>No students found</h3>
+            <p>Try changing your search or filter settings.</p>
+          </div>
+        </div>
+        <div class="table-footer">
+          <span id="showingText">Showing 0 students</span>
+          <span class="footer-note"><span class="live-dot"></span> Data updates instantly</span>
+        </div>
+      </section>
+      <footer>BUILT WITH HTML · CSS · JAVASCRIPT <span>LF 2026 TASK</span></footer>
+    </main>
+  </div>
+</body>
+</html>
